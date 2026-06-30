@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - AirQuality AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            AirQuality <span class="highlight">AI</span>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger" onclick="toggleMenu(this)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-links" id="navLinks">
+            <a href="home">Home</a>
+            <a href="features">Features</a>
+            <a href="predict">Predictions</a>
+            <a href="dashboard">Dashboard</a>
+            <a href="about">About</a>
+        </nav>
+
+        <!-- ACTIONS -->
+        <div class="nav-actions">
+                <a href="{{ url_for('logout') }}" class="login-btn">Log out</a>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- LEFT TEXT -->
+        <div class="hero-text">
+            <h1>
+                About AirQuality AI
+            </h1>
+
+            <p>
+                AirQuality AI is an intelligent platform that uses Artificial Intelligence
+        to analyze environmental pollution data and predict Air Quality Index (AQI).
+        Our goal is to improve public health by providing accurate air quality insights.
+            </p>
+            <a href="dashboard" class="primary-btn">View Dashboard</a>
+        </div>
+
+        <!-- RIGHT IMAGE / MOCK -->
+        <div class="hero-visual">
+            <div class="mock-card">
+                <div class="mock-header">Welcome {{ current_user.first_name }} {{ current_user.last_name }}</div>
+                <div class="mock-body">
+                    <div class="bar bar-blue"></div>
+        <div class="bar bar-green"></div>
+        <div class="bar bar-gray"></div>
+        </div> <!-- mock-body -->
+        </div> <!-- mock-card -->
+        </div> <!-- hero-visual -->
+    </section>
+
+    <!-- ===== MISSION ===== -->
+    <div class="section">
+        <h2 class="section-title">Our Mission</h2>
+        <ul class="mission-list">
+            <li>✅ Monitor air pollution in real-time</li>
+            <li>✅ Predict AQI using Machine Learning</li>
+            <li>✅ Reduce health risks related to pollution</li>
+            <li>✅ Support smart city environmental solutions</li>
+        </ul>
+    </div>
+
+    <!-- ===== HEALTH IMPACT ===== -->
+    <div class="section">
+        <h2 class="section-title">Health Impact of Air Pollution</h2>
+
+        <div class="container cards">
+
+            <div class="card">
+                <h3>PM2.5</h3>
+                <p>
+                    Fine particles that penetrate deep into the lungs and bloodstream.
+                    Causes asthma, lung cancer, and heart disease.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>NO₂</h3>
+                <p>
+                    Gas mainly from traffic emissions.
+                    Causes respiratory infections and inflammation.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>O₃</h3>
+                <p>
+                    Ground-level ozone formed by sunlight reaction.
+                    Causes breathing difficulty and chest pain.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>SO₂</h3>
+                <p>
+                    Produced by burning fossil fuels.
+                    Causes throat irritation and lung damage.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+<!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- BRAND -->
+            <div class="footer-brand">
+                <h3>🌍 AirQuality AI</h3>
+                <p>
+                    Intelligent air quality monitoring powered by
+                    advanced machine learning models.
+                </p>
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="features">Features</a>
+                <a href="dashboard">Dashboard</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="home">Documentation</a>
+                <a href="home">Research</a>
+                <a href="contact">Support</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="about">About</a>
+                <a href="contact">Contact</a>
+                <a href="home">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2024 AirQuality AI — All rights reserved.
+        </div>
+
+    </footer>
+
+    <script>
+    function toggleMenu(el) {
+        el.classList.toggle("active");
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+    </script>
+
+</body>
+</html>

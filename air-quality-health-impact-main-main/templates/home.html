@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            AirQuality <span class="highlight">AI</span>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger" onclick="toggleMenu(this)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-links" id="navLinks">
+            <a href="home">Home</a>
+            <a href="features">Features</a>
+            <a href="predict">Predictions</a>
+            <a href="dashboard">Dashboard</a>
+            <a href="about">About</a>
+        </nav>
+
+        <!-- ACTIONS -->
+        <div class="nav-actions">
+                <a href="{{ url_for('logout') }}" class="login-btn">Log out</a>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- LEFT TEXT -->
+        <div class="hero-text">
+            <h1>
+                Smart AI Prediction<br>
+                for Air Quality Monitoring
+            </h1>
+
+            <p>
+                Analyse intelligente des données environnementales,
+                prédiction avancée des niveaux AQI et visualisation
+                interactive en temps réel.
+            </p>
+        </div>
+
+        <!-- RIGHT IMAGE / MOCK -->
+        <div class="hero-visual">
+            <div class="mock-card">
+                <div class="mock-header">Welcome {{ current_user.first_name }} {{ current_user.last_name }}</div>
+                <div class="mock-body">
+                    <div class="bar bar-blue"></div>
+        <div class="bar bar-green"></div>
+        <div class="bar bar-gray"></div>
+        </div> <!-- mock-body -->
+        </div> <!-- mock-card -->
+        </div> <!-- hero-visual -->
+    </section>
+
+    <!-- HERO SECTION -->
+    <section class="hero-home">
+
+            <div class="hero-left">
+                <h1>
+                    Monitor Air Quality <br>
+                    <span class="gradient-text">With AI Precision</span>
+                </h1>
+
+                <p>
+                    AirQuality AI delivers intelligent multi-class AQI prediction,
+                    real-time analysis and interactive visualization dashboards.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="predict" class="btn-primary">Start Prediction</a>
+                    <a href="dashboard" class="btn-outline">View Analytics</a>
+                </div>
+            </div>
+
+    </section>
+
+    <section class="features-home">
+
+    <div class="features-header">
+        <h2>Core Capabilities</h2>
+        <p>
+            Advanced AI-powered system for intelligent environmental analysis.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon blue">
+                🧠
+            </div>
+            <h3>Multi-Class AQI Prediction</h3>
+            <p>
+                Advanced XGBoost model predicting 6 AQI categories
+                with probabilistic confidence scores.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon green">
+                ❤️
+            </div>
+            <h3>Health Risk Analysis</h3>
+            <p>
+                Evaluate environmental health risks and monitor
+                critical pollution thresholds in real-time.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon dark">
+                📊
+            </div>
+            <h3>Interactive Dashboard</h3>
+            <p>
+                Visual charts, dynamic statistics and personalized
+                prediction history for data-driven decisions.
+            </p>
+        </div>
+
+    </div>
+
+    </section>
+
+
+    <section class="stats-home">
+
+        <div class="stats-wrapper">
+
+            <div class="stat-block">
+                <h3 class="stat-number">80%</h3>
+                <p>Prediction Accuracy</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat-block">
+                <h3 class="stat-number">6</h3>
+                <p>AQI Categories</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat-block">
+                <h3 class="stat-number">AI</h3>
+                <p>Powered System</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="process-home">
+
+        <div class="process-header">
+            <h2>How It Works</h2>
+            <p>
+                Three simple steps to transform environmental data into intelligent insights.
+            </p>
+        </div>
+
+        <div class="process-timeline">
+
+            <div class="process-step">
+                <div class="step-circle blue">1</div>
+                <h4>Input Data</h4>
+                <p>
+                    Provide environmental pollutant measurements
+                    such as PM2.5, NO2 and CO levels.
+                </p>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-step">
+                <div class="step-circle green">2</div>
+                <h4>AI Processing</h4>
+                <p>
+                    Our XGBoost model analyzes inputs and
+                    computes multi-class AQI probabilities.
+                </p>
+            </div>
+
+            <div class="process-connector"></div>
+
+            <div class="process-step">
+                <div class="step-circle dark">3</div>
+                <h4>Results & Insights</h4>
+                <p>
+                    Visual dashboard displays AQI category,
+                    confidence score and health impact analysis.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- BRAND -->
+            <div class="footer-brand">
+                <h3>🌍 AirQuality AI</h3>
+                <p>
+                    Intelligent air quality monitoring powered by
+                    advanced machine learning models.
+                </p>
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="features">Features</a>
+                <a href="dashboard">Dashboard</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="home">Documentation</a>
+                <a href="home">Research</a>
+                <a href="contact">Support</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="about">About</a>
+                <a href="contact">Contact</a>
+                <a href="home">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2024 AirQuality AI — All rights reserved.
+        </div>
+
+    </footer>
+
+    <script>
+    function toggleMenu(el) {
+        el.classList.toggle("active");
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+    </script>
+
+</body>
+</html>

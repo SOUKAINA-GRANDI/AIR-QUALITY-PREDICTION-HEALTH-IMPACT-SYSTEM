@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            AirQuality <span class="highlight">AI</span>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger" onclick="toggleMenu(this)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="login">Features</a>
+            <a href="login">Predictions</a>
+            <a href="login">Dashboard</a>
+            <a href="login">About</a>
+        </nav>
+
+        <!-- ACTIONS -->
+        <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="login-btn">Sign in</a>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- LEFT TEXT -->
+        <div class="hero-text">
+            <h1>
+                Smart AI Prediction<br>
+                for Air Quality Monitoring
+            </h1>
+
+            <p>
+                Analyse intelligente des données environnementales,
+                prédiction avancée des niveaux AQI et visualisation
+                interactive en temps réel.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="{{ url_for('login') }}" class="btn-secondary">
+                    View Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT IMAGE / MOCK -->
+        <div class="hero-visual">
+            <div class="mock-card">
+                <div class="mock-header">AQI Dashboard</div>
+                <div class="mock-body">
+                    <div class="bar bar-blue"></div>
+        <div class="bar bar-green"></div>
+        <div class="bar bar-gray"></div>
+        </div> <!-- mock-body -->
+        </div> <!-- mock-card -->
+        </div> <!-- hero-visual -->
+    </section>
+
+    <!-- PAGE CONTENT -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+        
+        <!-- JAVASCRIPT -->
+    <script>
+function toggleMenu(el) {
+    el.classList.toggle("active");
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
