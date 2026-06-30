@@ -6,13 +6,22 @@ End-to-end Machine Learning project predicting Air Quality Index (AQI) categorie
 ![XGBoost](https://img.shields.io/badge/XGBoost-Model-orange)
 ![Flask](https://img.shields.io/badge/Flask-Web%20App-green)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face-yellow)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+---
+
+## 🌐 Live Demo
+
+🔗 **Try the application now**: [https://mohammedhmimid-airquality-ai.hf.space/](https://mohammedhmimid-airquality-ai.hf.space/)
+
+> Enter your air pollution measurements and get an instant prediction of the air quality category along with health recommendations.
 
 ---
 
 ## 📋 Project Overview
 
-**AirQuality AI** classifies air quality into 6 categories (Good, Satisfactory, Moderate, Poor, Very Poor, Severe) based on atmospheric pollutant measurements. The model is deployed as an interactive Flask web application with user authentication, dynamic dashboard, and REST API.
+**AirQuality AI** is an end-to-end Machine Learning system that classifies air quality into 6 categories (Good, Satisfactory, Moderate, Poor, Very Poor, Severe) based on atmospheric pollutant measurements. The trained model is deployed as an interactive Flask web application with user authentication, dynamic dashboard, and REST API.
 
 ### 🎯 Key Features
 
@@ -28,9 +37,18 @@ End-to-end Machine Learning project predicting Air Quality Index (AQI) categorie
 
 ## 📊 Dataset
 
-- **Source**: [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
+- **Source**: [Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) — Kaggle
 - **Size**: 24,850 observations × 25 features (after cleaning)
 - **Cities**: 26 Indian cities
+- **Target**: AQI_Bucket (6 classes)
+
+### Features
+
+| Category | Variables |
+|---|---|
+| Pollutants | PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene |
+| Temporal | Year, Month, Day, DayOfWeek, Season |
+| Engineered | Total_Pollution, PM_Ratio, NO2_O3_Interaction, Fine_Pollution_Dominant, Extreme_PM25 |
 
 ---
 
@@ -51,24 +69,24 @@ Four models were compared. **XGBoost** was selected as the final model.
 
 \`\`\`
 .
-├── data/                      # Dataset (raw & processed)
-├── models/                    # Saved model artifacts (.pkl)
-├── notebooks/                 # Jupyter notebooks (EDA & modeling)
-├── reports/                   # PDF reports & poster
-├── src/                       # Python source code
-├── static/                    # CSS, JS, images
-├── templates/                 # HTML templates (Flask)
-├── app.py                     # Flask application
-├── main.py                    # Entry point
-├── Dockerfile                 # Docker configuration
-├── requirements.txt           # Python dependencies
+├── data/                # Raw and processed datasets
+├── models/              # Saved model artifacts (.pkl)
+├── notebooks/           # Jupyter notebooks (EDA & modeling)
+├── reports/             # PDF reports & poster
+├── src/                 # Python source code
+├── static/              # CSS, JS, images
+├── templates/           # HTML templates (Flask)
+├── app.py               # Flask application
+├── main.py              # Entry point
+├── Dockerfile           # Docker configuration
+├── requirements.txt     # Python dependencies
 ├── .gitignore
 └── README.md
 \`\`\`
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Local)
 
 ### 1. Clone the repository
 \`\`\`bash
@@ -108,40 +126,31 @@ Then visit **http://localhost:7860**
 
 ---
 
-## 🌐 Live Demo
-
-🔗 [Try it on Hugging Face Spaces](https://huggingface.co/spaces/YOUR-USERNAME/airquality-ai)
-
----
-
 ## 🔬 Methodology
 
-1. **Data Cleaning**: removed Xylene (>60% missing), reconstructed AQI_Bucket
-2. **Feature Engineering**: temporal features, pollution ratios, interaction terms
-3. **Pipeline Design**: imputation, scaling and encoding inside Scikit-learn Pipeline → **no data leakage**
-4. **Model Training**: compared 4 models with stratified 5-fold cross-validation
-5. **Deployment**: Flask + Docker + Hugging Face Spaces
+1. **Data Cleaning**: removed Xylene column (>60% missing), reconstructed AQI_Bucket from AQI thresholds
+2. **Feature Engineering**: created temporal, seasonal, and pollution interaction features
+3. **No Data Leakage**: AQI removed from features; imputation, scaling, and encoding placed inside Scikit-learn Pipeline applied after train/test split
+4. **Model Comparison**: trained and evaluated 4 models with stratified 5-fold cross-validation
+5. **Final Model**: XGBoost with sample_weight for class imbalance handling
+6. **Deployment**: Flask app containerized with Docker and deployed on Hugging Face Spaces
 
 ---
 
 ## 📈 Future Improvements
 
-- Real-time IoT sensor integration
-- Migration from SQLite to PostgreSQL
-- SHAP for model explainability
-- LSTM for time-series forecasting
-- Geographical AQI mapping
-
+- 🌐 Real-time IoT sensor integration
+- 🗄️ Migration from SQLite to PostgreSQL
+- 🔍 SHAP integration for model explainability
+- ⏰ LSTM model for time-series forecasting
+- 🗺️ Geographical AQI mapping interface
 ---
 
-## 👥 Authors
+## 🔗 Links
 
-- **HMIMID Mohammed**
-- **GRANDI Soukaina**
-
-**Supervisors**: Pr. EL HABIB Ben Lahmer & Pr. Salma Hannouni  
-**Institution**: Faculté des Sciences Ben M'Sick — Université Hassan II de Casablanca  
-**Program**: Master IA / DSBD — Academic Year 2025–2026
+- 🌐 **Live Demo**: [https://mohammedhmimid-airquality-ai.hf.space/](https://mohammedhmimid-airquality-ai.hf.space/)
+- 📂 **GitHub Repository**: [SOUKAINA-GRANDI/AIR-QUALITY-PREDICTION-HEALTH-IMPACT-SYSTEM](https://github.com/SOUKAINA-GRANDI/AIR-QUALITY-PREDICTION-HEALTH-IMPACT-SYSTEM)
+- 📊 **Dataset**: [Kaggle - Air Quality Data in India](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
 
 ---
 
